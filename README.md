@@ -14,7 +14,7 @@ APP_ENV=development go run src/main.go
 #### Running in a Docker container
 ```shell
 docker build -t pwned-api .
-docker run --env-file .env.development -e APP_ENV=development -e RUNNING_IN_DOCKER=true -p 8080:8080 pwned-api
+docker run -e GIN_MODE=release -e APP_ENV=development -e RUNNING_IN_DOCKER=true -p 8080:8080 pwned-api
 ```
 
 #### Want to see it in action with the Spring authorization server?
